@@ -1,0 +1,109 @@
+{
+  "schema_version": "paisley-sidecar/v1",
+  "task_id": "SD-STEP0-20261216-01",
+  "revision": 1,
+  "attempt_id": "SD-STEP0-20261216-01-P-r1",
+  "parent_attempt_id": null,
+  "route_version": "paisley-routes/v1",
+  "policy_version": "1.1.0",
+  "slot": "P",
+  "route_id": "A",
+  "purpose": "plan",
+  "model": "gemini-4-neon-high",
+  "reasoning": "high",
+  "authorization_ref": "Searchlight Division/外审/20261216_Step0探针/SD-STEP0-20261216-01/authorization/authorization_SD-STEP0-20261216-01.md",
+  "authorization_sha256": "CC304283A2193D24E3FFE042957A06B7560B0DE58A56B2CFC73C4052618E9C21",
+  "identity": {
+    "self_reported": "gemini-4-neon-high",
+    "cli_event": {
+      "source": "antigravity_thread_sidecar",
+      "platform": "antigravity",
+      "backend": "antigravity",
+      "conversation_id": "23bd4fcb-dbf0-4c38-ad20-4a0b1e7b21b4",
+      "thread": "sd_step0_20261216_P",
+      "round": 1,
+      "resumed": false,
+      "forked": false,
+      "model": "gemini-4-neon-high",
+      "purpose": "review",
+      "requested_model": "gemini-4-neon-high"
+    },
+    "host_verified": null
+  },
+  "reviewed_artifact_sha256": {},
+  "authorized_checks": [
+    {
+      "check_id": "SD-STEP0-20261216-01-CHK-01",
+      "command": "git -c core.quotepath=false status --porcelain=v1 -uall",
+      "expected_exit_code": 0,
+      "expected_result": "?? 过程记录/Step0_接口与数据源探针实测_20261216.md",
+      "evidence_ref": "stdout"
+    },
+    {
+      "check_id": "SD-STEP0-20261216-01-CHK-02",
+      "command": "C:\\Users\\78572\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe _tmp\\verify_step0.py --mode report",
+      "expected_exit_code": 0,
+      "expected_result": "STEP0_REPORT_CHECK: PASS",
+      "evidence_ref": "stdout"
+    },
+    {
+      "check_id": "SD-STEP0-20261216-01-CHK-03",
+      "command": "C:\\Users\\78572\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe _tmp\\verify_step0.py --mode secrets-and-evidence",
+      "expected_exit_code": 0,
+      "expected_result": "STEP0_SECRETS_EVIDENCE_CHECK: PASS",
+      "evidence_ref": "stdout"
+    },
+    {
+      "check_id": "SD-STEP0-20261216-01-CHK-04",
+      "command": "C:\\Users\\78572\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe -c \"import hashlib,pathlib; p=pathlib.Path(r'过程记录\\Step0_接口与数据源探针实测_20261216.md'); b=p.read_bytes(); print('ARTIFACT_SHA256='+hashlib.sha256(b).hexdigest()); print('ARTIFACT_BYTES='+str(len(b)))\"",
+      "expected_exit_code": 0,
+      "expected_result": "ARTIFACT_SHA256=",
+      "evidence_ref": "stdout"
+    }
+  ],
+  "host_check_result": {
+    "ok": true,
+    "not_applicable": "plan"
+  },
+  "valid_delivery": true,
+  "registry_consistent": true,
+  "raw_artifacts": [
+    {
+      "kind": "planning_request",
+      "path": "Searchlight Division/外审/20261216_Step0探针/SD-STEP0-20261216-01/slot_P/request_P.md",
+      "sha256": "a844eb2ea9dd3e4aa1a514d08f67496c0cf02a461033524021c8ffa58d14f04e",
+      "bytes": 8291,
+      "exists": true
+    },
+    {
+      "kind": "antigravity_plan_receipt",
+      "path": "Searchlight Division/外审/20261216_Step0探针/SD-STEP0-20261216-01/slot_P/receipt_P_neon.md",
+      "sha256": "20e6fa6d4254e538d59ef18d894ad198ca756bf4cde1413aef122782a216ab4e",
+      "bytes": 36647,
+      "exists": true
+    },
+    {
+      "kind": "antigravity_thread_sidecar",
+      "path": "Searchlight Division/外审/20261216_Step0探针/SD-STEP0-20261216-01/slot_P/receipt_P_neon_thread.json",
+      "sha256": "62d3c139b25e30c7e0565812b34f2c81be96b2d2669f66bc41f18987e705952b",
+      "bytes": 587,
+      "exists": true
+    }
+  ],
+  "failure_code": "OK",
+  "execution_status": "succeeded",
+  "created_at": "2026-12-16T21:45:13+0800",
+  "channel_purpose": "review",
+  "channel_script": "antigravity_review.py --purpose review --route A --model neon --effort high --thread sd_step0_20261216_P",
+  "thread": "sd_step0_20261216_P",
+  "round": 1,
+  "conversation_id": "23bd4fcb-dbf0-4c38-ad20-4a0b1e7b21b4",
+  "tokens": {
+    "input_tokens": 67236,
+    "output_tokens": 21436,
+    "thinking_tokens": 9028,
+    "cache_read_tokens": 174361,
+    "total_tokens": 88672
+  },
+  "duration_seconds": 187.6496136
+}
