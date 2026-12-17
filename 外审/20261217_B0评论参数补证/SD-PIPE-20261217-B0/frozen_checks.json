@@ -1,0 +1,30 @@
+[
+  {
+    "check_id": "SD-PIPE-20261217-B0-CHK-01",
+    "command": "git -c core.quotepath=false status --porcelain=v1 -uall",
+    "expected_exit_code": 0,
+    "expected_result": "?? 过程记录/B0_评论接口参数补证_20261217.md",
+    "evidence_ref": "stdout"
+  },
+  {
+    "check_id": "SD-PIPE-20261217-B0-CHK-02",
+    "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe _tmp\\verify_b0.py --mode report",
+    "expected_exit_code": 0,
+    "expected_result": "B0_REPORT_CHECK: PASS",
+    "evidence_ref": "stdout"
+  },
+  {
+    "check_id": "SD-PIPE-20261217-B0-CHK-03",
+    "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe _tmp\\verify_b0.py --mode secrets-and-evidence",
+    "expected_exit_code": 0,
+    "expected_result": "B0_SECRETS_EVIDENCE_CHECK: PASS",
+    "evidence_ref": "stdout"
+  },
+  {
+    "check_id": "SD-PIPE-20261217-B0-CHK-04",
+    "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -c \"import hashlib,pathlib; p=pathlib.Path(r'过程记录\\B0_评论接口参数补证_20261217.md'); b=p.read_bytes(); print('ARTIFACT_SHA256='+hashlib.sha256(b).hexdigest()); print('ARTIFACT_BYTES='+str(len(b)))\"",
+    "expected_exit_code": 0,
+    "expected_result": "ARTIFACT_SHA256=",
+    "evidence_ref": "stdout"
+  }
+]
