@@ -1,0 +1,19 @@
+{
+  "thread": "sd_pipeline_plan_20261217",
+  "round": 1,
+  "conversation_id": "f55f083f-6aaf-467e-8f7c-a808d528b68e",
+  "resumed": false,
+  "forked": false,
+  "model": "gemini-4-neon-high",
+  "purpose": "review",
+  "out": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_管线搭建规划_Neon\\receipt_Neon_管线搭建需求_20261217.md",
+  "tokens": {
+    "input_tokens": 226397,
+    "output_tokens": 43326,
+    "thinking_tokens": 13020,
+    "cache_read_tokens": 985675,
+    "total_tokens": 269723
+  },
+  "duration_seconds": 439.367023,
+  "at": "2026-12-17T09:33:45+0800"
+}
