@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searchlight Division · Steam 题材管线筛选流程图（2026-12-17）</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --paper:#ffffff; --ink:#172033; --muted:#5b677a; --line:#c8d2e0;
+    --blue:#2463eb; --blue-bg:#eef4ff; --green:#137a4b; --green-bg:#ecf8f1;
+    --amber:#9a5b00; --amber-bg:#fff6e5; --red:#a61b1b; --red-bg:#fff0f0;
+    --violet:#5b3bb5; --violet-bg:#f3effe; --gray:#4b5563; --gray-bg:#f0f2f5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 48px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px;font-size:13px}
+  .legend span{padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .node{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .node h3{margin:0 0 6px;font-size:16px}
+  .node p{margin:4px 0;font-size:14px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:6px;margin-bottom:5px}
+  .blue{background:var(--blue-bg);border-color:#a9c3ff} .blue .tag{color:var(--blue);background:#e0ebff}
+  .amber{background:var(--amber-bg);border-color:#f0cf8a} .amber .tag{color:var(--amber);background:#ffe9bf}
+  .green{background:var(--green-bg);border-color:#9bd4b8} .green .tag{color:var(--green);background:#d9f2e4}
+  .red{background:var(--red-bg);border-color:#f0b3b3} .red .tag{color:var(--red);background:#ffdada}
+  .violet{background:var(--violet-bg);border-color:#cbbcf2} .violet .tag{color:var(--violet);background:#e8dfff}
+  .gray{background:var(--gray-bg);border-color:#cfd5de} .gray .tag{color:var(--gray);background:#e5e8ed}
+  .arrow{text-align:center;color:#7b8798;font-size:22px;line-height:1.1;height:28px}
+  .branches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}
+  .branches .node{padding:12px 14px}
+  .branches h4{margin:0 0 5px;font-size:14px}
+  .branches p{font-size:13px;margin:3px 0}
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:26px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .panel h2{font-size:17px;margin:0 0 10px}
+  .panel p,.panel li{font-size:14px}
+  .panel ol,.panel ul{padding-left:20px;margin:6px 0}
+  .callout{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+  .pill{display:inline-block;padding:1px 7px;border-radius:5px;font-size:12px;font-weight:700;margin:0 3px 3px 0}
+  .p-pass{background:#d9f2e4;color:var(--green)} .p-fail{background:#ffdada;color:var(--red)}
+  .p-gray{background:#ffe9bf;color:var(--amber)} .p-info{background:#e5e8ed;color:var(--gray)}
+  .p-bypass{background:#e8dfff;color:var(--violet)} .p-db{background:#e0ebff;color:var(--blue)}
+  code{background:#eef1f6;border-radius:4px;padding:1px 5px;font-size:13px}
+  .footer{margin-top:26px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+  @media (max-width:860px){.branches{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Searchlight Division · Steam 题材管线筛选流程图</h1>
+  <div class="sub">首期「时尚」试点 · 依据：用户确认口径、Step 0 接口探针、B0 评论接口补证（DONE rev 4）与 Neon 规划回执要点 · 2026-12-17</div>
+  <div class="legend">
+    <span class="p-db">蓝：输入／采集与入库</span>
+    <span class="p-gray">灰：候选与记录</span>
+    <span class="p-gray">琥珀：判断／灰区</span>
+    <span class="p-pass">绿：达标主路径</span>
+    <span class="p-fail">红：不进入主池（记录保留）</span>
+    <span class="p-bypass">紫：备查／下游提炼</span>
+  </div>
+
+  <div class="flow">
+    <div class="node blue">
+      <span class="tag">步骤 0 · 输入与配置（换题材只换配置与提示词）</span>
+      <h3>一级题材配置 + 多源召回入口</h3>
+      <p><code>topics/fashion.toml</code>：宽口径（服饰、美妆、明星身份等）、英文词族约 30–40 词（高噪声词可单独标级）、6 个宽用户标签及各自策略、可选 6–8 个中文对照词、后续反向扩搜词。</p>
+      <p>来源：英文关键词商店搜索（<code>category1=998</code>，限定游戏）｜宽标签搜索｜中文词轻量对照｜一轮反向扩搜；相似推荐等只作可选补漏。</p>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="node gray">
+      <span class="tag">步骤 1 · 多源命中 → 候选池</span>
+      <h3>按 AppID 去重，<strong>保留全部命中来源</strong></h3>
+      <p>每条候选记：AppID、名称、全部命中来源（关键词／标签 ID／轮次／页码／名次／可见总数／抓取时间）、搜索行上的标签提示。每页可翻 100 行，需处理跨页重复、空页、连续重复页与 429 断点续跑。</p>
+      <p><strong>此步不预筛：</strong>与已有三条短名或手游已有题材重合的照收；不设 2010 年门槛；成人内容照收；暂不靠关键词/标签做相关性硬判。</p>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="node amber">
+      <span class="tag">步骤 2 · 第一道硬门槛：英文评论数（新的官方评论接口）</span>
+      <h3>匿名调用 <code>IUserReviewsService/GetAppReviews/v1/</code>，取 <code>query_summary.total_reviews</code></h3>
+      <p>参数（B0 实测锁定）：<code>input_json</code> 载体内 <code>languages=["english"]</code>、<code>purchase_type=1</code>（全部来源，实测含免费与外部激活码；0 仅 Steam 限定）、缺省 <code>review_type</code>（默认 All）、<code>filter_offtopic_activity=true</code>、<code>num_per_page=1</code>；默认匿名，带 Key 只作开关。请求后剥离 <code>reviews</code> 正文，只留摘要标量。</p>
+      <p class="callout"><strong>待补抓确认：</strong>六款同日商店静态摘要／临界样本补抓正在进行；在「同日摘要对账」补齐前，按 B0 的保守规则运行：<strong>不拿单一来源读数一刀切拒收</strong>，灰区保留待核。</p>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="branches">
+      <div class="node green">
+        <h4>英文评论 ≥ 100</h4>
+        <p><span class="pill p-pass">pass</span>进入下一道详情核验与富化。</p>
+        <p>99 不过、100 过；评论量越大仅作后续排序优先级，不作题材成功归因。</p>
+      </div>
+      <div class="node red">
+        <h4>确认 &lt; 100（非灰区）</h4>
+        <p><span class="pill p-fail">fail</span>不进主分析池。</p>
+        <p>但记录（AppID、计数来源、时间）<strong>仍留数据库</strong>，不物理删除，方便复查与更换口径重跑。</p>
+      </div>
+      <div class="node amber">
+        <h4>50–99 灰区／口径冲突／摘要缺失</h4>
+        <p><span class="pill p-gray">ambiguous_needs_check</span>不单源拒收。</p>
+        <p>保留候选并标灰区，交人工/浏览器复核或补抓基线；若同口径对账无问题后确认低于 100 再归 fail。</p>
+      </div>
+      <div class="node gray">
+        <h4>请求失败／超时／429／解析不到字段</h4>
+        <p><span class="pill p-info">unverified_error</span>独立挂在重试队列。</p>
+        <p><strong>绝不记 0、绝不当无关</strong>；重试成功后再回到评论判定，不丢掉候选。</p>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="node violet">
+      <span class="tag">旁路 · 不进主池但保留</span>
+      <h3>跨语种备查单：英文 30–99 且全语种 ≥ 300</h3>
+      <p><span class="pill p-bypass">bypass_multilang</span>仅当英文在 30–99 时再查一次 <code>languages=["all"], purchase_type=1</code>；满足则入内部备查单，<strong>不进主交付池、不改变主门槛判定</strong>；后续如需人工扩查可参考。</p>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="node green">
+      <span class="tag">步骤 3 · 第二道核验与详情富化：appdetails + 商店页标签</span>
+      <h3>只对通过评论分流的候选逐款调 <code>appdetails?appids=&lt;id&gt;&amp;l=english&amp;cc=us</code>（英文详情，简中名称/短简介可选）</h3>
+      <p><strong>逐款核验：</strong>① <code>type == "game"</code>？非游戏（DLC／Soundtrack／Demo／Software／Video）→ 标记剔除原因，留在库中不进主池；② <code>release_date.coming_soon == true</code> → 未发售剔除记录；抢先体验（<code>coming_soon=false</code>）按已发售纳入并记 <code>is_early_access</code>。</p>
+      <p><strong>同时拉取并入库：</strong><code>short_description</code>、<code>about_the_game</code>、<code>detailed_description</code>、<code>header_image</code>、前 4 张 <code>screenshots</code> URL、<code>genres</code>、<code>categories</code>、<code>is_free</code>、<code>release_date</code>、<code>supported_languages</code>、<code>content_descriptors</code>；另抓英文商店页 <code>a.app_tag</code>（带年龄门 Cookie，与 <code>categories</code> 分字段存，每款 ≤20；若落年龄门/登录墙 → <code>store_tags_status=age_gate_login_wall</code>，<code>store_tags=null</code> 并用搜索行 <code>data-ds-tagids</code> 作有标注降级，不伪造空数组）。<code>appdetails</code> 请求失败 → <code>detail_failed</code> 入重试队列，不当无关。</p>
+      <p><strong>成人内容不剔除：</strong>按 <code>content_descriptors.ids</code> 与标签做分级标记（3/4 等成人向标隔离级，1/2/5 标 mature_flagged），<strong>全部保留在数据库</strong>；只是在休闲主视图里分区/隔离展示，数据可随时检索复核。</p>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="node blue">
+      <span class="tag">步骤 4 · 合格游戏池（入库）</span>
+      <h3>状态机进入 <code>eligible</code>；所有状态都入库，前端视图只读状态</h3>
+      <p><span class="pill p-db">SQLite／关系数据库为内部主存（便于查询分析，优先候选）</span>另出人类可读副本（HTML 为主，CSV 按需带 <code>--excel-bom</code>）。</p>
+      <p>合格游戏池条件：英文评论 ≥100（按验证后的计数口径）＋ <code>type == game</code> ＋ 非未发售；成人标记保留在库并分区。灰区/备查/fail/受阻/详情失败各有独立状态与原因，不混成一堆。</p>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="node violet">
+      <span class="tag">步骤 5 · 模型切面与地位判定（下游，不是召回过滤）</span>
+      <h3>模型只读已保存的商店文本；脚本做硬校验</h3>
+      <p>单款切面默认 1–2 个，有独立明确体验可超并标人审；四档地位：<strong>核心题材 / 独立子体验 / 表层元素或无关 / 信息不足</strong>（信息不足与无关分开）。</p>
+      <p>前两档抽内部五格：玩家身份、核心动作与对象、反复解决的具体目标或问题、具体场所或情境、题材地位；每条证据须记原文片段、来源字段（简介／正文／视觉）、中文一句话。脚本硬检引文片段存在于保存文本，模型/人工核语义支持。头图 URL 保留给人审表扫视，首期不做多模态自动初筛；仅信息不足/跨玩法/独苗按需看截图。</p>
+    </div>
+    <div class="arrow">↓</div>
+
+    <div class="node gray">
+      <span class="tag">步骤 6 · 人工审与三层归纳／导出</span>
+      <h3>三层标签：L1 子域方向 → L2 候选短名（稳定 topic_id）→ L3 具体舞台包装</h3>
+      <p>拆合以「两个短名交给策划能否稳定引出两种不同游戏想象」为主；保留独苗簇与近邻里；单款跨多个短名过多交人确认；人工定名/合并/剔除存 <code>overrides.json</code>，模型重跑不覆盖。模型只分「核心题材桶 / 独立子体验桶」，脚本按桶内英文评论数严格降序、同系列留最高、最多 10 款不凑数；每项证据可回查。最终对外表形态与他线内容保持开放，内部三层表与证据明细先做全。</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <h2>过滤顺序：为什么先评论、后详情？</h2>
+      <p><strong>推荐（做法甲，B0 后待您拍板）：去重 → 英文评论分流 → 达标才拉 appdetails 验型与详情。</strong>理由：<code>appdetails</code> 逐款请求且社区实测约 200 次/5 分钟/IP，受限最紧；搜索候选动辄数千而绝大多数过不了百评门槛。先用新评论接口廉价筛一遍，只对 pass/备查候选花稀缺的 appdetails 配额，可把详情请求量压降数倍；极少数非游戏混入也会在详情核验时截住，代价很小。</p>
+      <p><strong>原顺序（做法乙）：去重 → 全量 appdetails 验 type/release → 评论门槛。</strong>代价：对海量低评无关候选逐款拉详情，会先撞上 200 次/5 分钟限流墙，耗时数小时且拿不到更多有效游戏。</p>
+      <p class="callout">若补抓证实评论口径仍不稳，则回退双源记录＋灰区人工/浏览器核验；核验成本高时也可只在灰区与候选规模小的情况下先补详情验型，不改变「先评论分流」主结构。</p>
+    </div>
+    <div class="panel">
+      <h2>四条别走偏的边界</h2>
+      <ul>
+        <li><strong>成人不剔除：</strong>不是不做标记，而是标记分级并保留在数据库，休闲主视图隔离、不物理删；本地库可查、可回溯。</li>
+        <li><strong>失败与信息不足≠无关：</strong>429/超时/登录墙/文本缺失各自成状态进重试或人审，绝不当 0 或 noise。</li>
+        <li><strong>99/100 硬门槛：</strong>英文评论数 ≥100 是唯一产品成功门槛，评论数只作入选依据与排序优先级，不证明题材成功或适合二合。</li>
+        <li><strong>覆盖全部：</strong>与已有三条短名或手游重合的标签不预先筛掉；快照不采用；旧 CSV 已无；「时尚」是试点，换题材只换配置与提示词。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">说明：本图为规划用流程图，展示当前已定口径与 B0 后待拍板处的建议路径，不替代阶段一规格签字；B0 当日摘要补抓与临界样本补查结论回来后，灰区阈值与计数口径会在阶段一规格中正式锁定。</div>
+</div>
+</body>
+</html>
