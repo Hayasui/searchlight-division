@@ -33,4 +33,4 @@ Last updated: 2026-12-17
 - 是否先做一次极小补抓：对 6 款主样本用修复后的 `//*` 选择器重抓同日商店静态摘要（重点 463220、1222670），并补 80–120 临界样本，以消除 B0 唯一关键缺口；之后锁定阶段一规格。
 - 「先取英文评论门槛再拉 appdetails 验型」还是原顺序，待用户结合 B0（含补抓）拍板。
 - 阶段一规格、固定输入验收样张、批次划分与项目基线待起草报签；最终对外表形态保持开放。
-- GitHub 仓库 `https://github.com/Hayasui/searchlight-division.git` 用户已指定为本项目仓库（远端仅 initial commit `d58724a` + MIT LICENSE，本地历史独立、未配置 remote/未推送），待接入远端并按正规开发流程管理。
+- GitHub 仓库已接入：`origin` 指向 `https://github.com/Hayasui/searchlight-division.git`，远端初始提交 `d58724a`（MIT LICENSE）已作为基线，本地 `main` 线性 rebase 后 9 笔本地提交重放并推送到 `origin/main`，远端 `main` 与本地同为 `17c9171`，上游跟踪已设；后续批次按正规 Git 流程用分支/批次提交并通过 PR 或验收后合入，禁止 `git clean -fdx`/`git reset --hard` 误删受保护证据与 Key 文件。

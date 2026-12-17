@@ -5,7 +5,7 @@
 ## 现在在做
 
 - [ ] 用户审阅 B0 结果并拍板补抓与过滤顺序 · 用户／管家小助理 ｜ B0 路线 A 已 DONE rev 4，R `pass_with_notes`；报告 `过程记录\B0_评论接口参数补证_20261217.md` 与 R 回执 `外审\20261217_B0评论参数补证\SD-PIPE-20261217-B0\slot_R\receipt_R_neon_r2.md`；核心缺口为当日商店静态摘要 0/6 未提取、463220 偏高 144、80–120 临界缺口 ｜ 用户拍板是否先补抓 6 款同日静态摘要与临界样本，以及过滤顺序；随后起草阶段一规格 ｜ `外审\20261217_B0评论参数补证\SD-PIPE-20261217-B0\slot_R\receipt_R_neon_structured.json`
-- [ ] 接入 GitHub 仓库并按正规开发流程管理 · 管家小助理 ｜ 远端 `https://github.com/Hayasui/searchlight-division.git` main `d58724a` 仅 MIT LICENSE，本地历史独立（当前 `main` 领先 7 笔提交、未设 remote/未推送） ｜ 用户已指定为项目仓库：配置 origin、将远端 LICENSE 线性并入、推送基线，后续按批次分支/提交管理 ｜ `CURRENT_STATE.md`
+- [x] 接入 GitHub 仓库并按正规开发流程管理 · 管家小助理 ｜ 远端 `https://github.com/Hayasui/searchlight-division.git` main `d58724a`（MIT LICENSE）已并入，本地历史 rebase 到其上并推送，`origin/main` = `17c9171`，设置 upstream；后续批次走分支/提交/验收后合入 ｜ 已收口 ｜ `CURRENT_STATE.md`
 - [ ] 起草阶段一规格与固定输入验收样张报签 · 管家小助理 ｜ 按 `_工作台\说明\模板_规格_业务口径与术语边界_20261210.md`、技能工程卡阶段一、Neon 回执与 B0 结果 ｜ 待 B0 缺口补抓与过滤顺序拍板后落规格：内部主存以方便分析的数据库优先+人类阅读副本、成人不剔除只隔离标记、TOML 配置、S1–S3 固定样张；用户签字前不写生产代码 ｜ `过程记录\`
 
 ## 已交产物待收尾归档
