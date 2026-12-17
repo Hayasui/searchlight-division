@@ -1,0 +1,12 @@
+{
+  "thread_name": "sd_b0_20261217_E",
+  "registry_consistent": true,
+  "error": null,
+  "conversation_id": "01a281bf-7d69-77f2-ab5a-68995afbc914",
+  "rounds": 1,
+  "purpose": "execute",
+  "backend": "codex",
+  "valid_delivery": true,
+  "last_out_advanced": true,
+  "envelope": "C:\\Agent\\UR\\Searchlight Division\\_tmp\\SD-PIPE-20261217-B0_routeA\\slot_E\\runs\\SD-PIPE-20261217-B0-E\\20261217T020539Z_fe874bfb_r1\\envelope.json"
+}

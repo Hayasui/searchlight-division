@@ -1,0 +1,38 @@
+[
+  {
+    "id": "P1",
+    "retry": false,
+    "input_json": {
+      "appid": 3721180,
+      "languages": [
+        "all"
+      ],
+      "purchase_type": 0,
+      "num_per_page": 1,
+      "filter_offtopic_activity": true
+    },
+    "auth": "anonymous",
+    "at": "2026-12-17T10:06:32.664+08:00",
+    "http": null,
+    "error": "PermissionError",
+    "errno": 13
+  },
+  {
+    "id": "P2",
+    "retry": true,
+    "input_json": {
+      "appid": 3721180,
+      "languages": [
+        "all"
+      ],
+      "purchase_type": 0,
+      "num_per_page": 1,
+      "filter_offtopic_activity": true
+    },
+    "auth": "anonymous",
+    "at": "2026-12-17T10:06:35.829+08:00",
+    "http": null,
+    "error": "PermissionError",
+    "errno": 13
+  }
+]

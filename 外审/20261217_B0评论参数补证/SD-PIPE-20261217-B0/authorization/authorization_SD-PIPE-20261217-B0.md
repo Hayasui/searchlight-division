@@ -72,7 +72,7 @@
 - 槽位 P 原件：`Searchlight Division/外审/20261217_B0评论参数补证/SD-PIPE-20261217-B0/slot_P/request_P.md`（SHA-256 `e531340feebc393b56719b0a10b044cca5240bdd78beca53a7b376f3346fbb21`）
 - 规划回执：`Searchlight Division/外审/20261217_B0评论参数补证/SD-PIPE-20261217-B0/slot_P/receipt_P_neon.md`（SHA-256 `3eae212c036d83ec247aaabddfb36f8d04e410b9d0ba4cd902ae84bafce20a9a`）
 - 线程侧车：`Searchlight Division/外审/20261217_B0评论参数补证/SD-PIPE-20261217-B0/slot_P/receipt_P_neon_thread.json`（SHA-256 `292d6ea4f12d4f176a3dabefee895a4782f1b6013000de1bb526e7688ee8a0c5`；thread `sd_b0_20261217_P` round 1，conversation `3cb738b0-b1d5-44fd-8271-8e8459461622`）
-- 宿主预置只读校验脚本：`_tmp/verify_b0.py`（8,680 字节，SHA-256 `f6ca4493314af7ab33cd998ba91cbf98119c3df87025727678544b4799b4dc93`），位于 `.gitignore` 覆盖的 `_tmp/`，不在 E 写入白名单内。
+- 宿主预置只读校验脚本：`_tmp/verify_b0.py`（修订后 8,989 字节，SHA-256 `c7302c726997cc57a510e3516725b7b237b1c9d86faec148ad716a84d0b9eef7`；2026-12-17 13:34 修订：未脱敏 `key=` 模式扫描仅对非 `.py` 生成物执行，避免脱敏正则源码自身误报，真实 Key 值仍全文件扫描、JSON 评论正文与清单校验不变），位于 `.gitignore` 覆盖的 `_tmp/`，不在 E 写入白名单内。
 - 采纳要点：采纳 P 回执全部关键发现（阶段 1 枚举物理锁定、修正后请求构造、独立脚本与白名单评论剥离、当日静态基准重抓、8 节报告与量化判读、4 项冻结检查、时间守卫与回滚）。角色口径：用户 2026-12-17 已同意先执行 B0；不把 B0 未检出的规划判断当定论。
 - 回滚方式：仅删除本任务新增的未跟踪产物 `过程记录\B0_评论接口参数补证_20261217.md` 与 `_scratch\B0\` 下文件；禁止 `git clean -fdx`、`git clean -fX`、`git reset --hard`；越界或凭据异常立即停报，不自行回滚重跑。
 

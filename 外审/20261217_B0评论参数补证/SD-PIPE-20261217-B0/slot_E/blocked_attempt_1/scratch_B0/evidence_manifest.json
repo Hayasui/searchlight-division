@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "_scratch/B0/b0_common.py",
+      "bytes": 2988,
+      "sha256": "7ff6c61a658b3e6b124e2a447651692dbf992249d2f3e50ead3db0d610a9b172"
+    },
+    {
+      "path": "_scratch/B0/b0_summary.json",
+      "bytes": 743,
+      "sha256": "e742132a3e47726125bd737afab786f12081eefe0ac57e436f8b9e67e35936bf"
+    },
+    {
+      "path": "_scratch/B0/finish_b0.py",
+      "bytes": 1149,
+      "sha256": "9e4bc6ae43f0cc0f456638f368153f1ed631c1a5cbbbb1fe863ed232c8650b35"
+    },
+    {
+      "path": "_scratch/B0/raw/b0_reviews_excerpts.json",
+      "bytes": 154,
+      "sha256": "bfff2643493b1b8217f1f7fc9f3fcc95d4eae411f4dc6ace17fc61dba1601b5a"
+    },
+    {
+      "path": "_scratch/B0/raw/b0_search_checks.json",
+      "bytes": 154,
+      "sha256": "bfff2643493b1b8217f1f7fc9f3fcc95d4eae411f4dc6ace17fc61dba1601b5a"
+    },
+    {
+      "path": "_scratch/B0/raw/b0_shape_probe.json",
+      "bytes": 766,
+      "sha256": "7be3ce3218ac4794de711466e7c8259e48bbf24b73500b5a3a222f5af8c72f41"
+    },
+    {
+      "path": "_scratch/B0/raw/b0_web_baselines.json",
+      "bytes": 154,
+      "sha256": "bfff2643493b1b8217f1f7fc9f3fcc95d4eae411f4dc6ace17fc61dba1601b5a"
+    },
+    {
+      "path": "_scratch/B0/run_b0_probe.py",
+      "bytes": 905,
+      "sha256": "20cbe837358a06c96acc716851ce2978fd973effd04311013d9e4a72e6cf45d8"
+    }
+  ]
+}

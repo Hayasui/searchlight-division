@@ -1,0 +1,23 @@
+{
+  "start": "2026-12-17T10:06:32.661+08:00",
+  "python": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+  "version": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "lxml": "6.2.1",
+  "PyYAML": "6.0.5",
+  "openpyxl": "3.1.5",
+  "base": "5e24413",
+  "freeze": "ffbaad4",
+  "end": "2026-12-17T10:06:35.845+08:00",
+  "seconds": 3.184,
+  "requests": 2,
+  "result": "受阻",
+  "reason": "连续两次 PermissionError (errno 13)，未取得 HTTP 响应，停止全部网络请求",
+  "http_responses": 0,
+  "retries": 1,
+  "PT_ALL": null,
+  "PT_STEAM": null,
+  "matrix_completed": 0,
+  "additional_samples": 0,
+  "keyed_attempts": 0,
+  "search_attempts": 0
+}

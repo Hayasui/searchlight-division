@@ -3,7 +3,8 @@
 ## 身份与授权
 
 - 任务：`SD-PIPE-20261217-B0`；修订：1；批次：2026-12-17 B0 评论接口参数补证；槽位：E（执行）。
-- 授权施工单（只读，不得修改）：`C:\Agent\UR\Searchlight Division\外审\20261217_B0评论参数补证\SD-PIPE-20261217-B0\authorization\authorization_SD-PIPE-20261217-B0.md`，SHA-256 `7BDF7D8E33E37E89D8C49B23533AB872E27684C879B60D43C7F4282C447C11DC`。
+- 授权施工单（只读，不得修改）：`C:\Agent\UR\Searchlight Division\外审\20261217_B0评论参数补证\SD-PIPE-20261217-B0\authorization\authorization_SD-PIPE-20261217-B0.md`，SHA-256 `095E30D74ED0426D08F8B2A35879757334D3704AA48DF813C5AC9DEBE84E0ACC`。
+- 本次为 Codex 沙箱放行 HTTPS 后的重跑：首次 EXEC_BLOCKED（本地网络权限错误）原件已归档到 `外审\20261217_B0评论参数补证\SD-PIPE-20261217-B0\slot_E\blocked_attempt_1\`，`_scratch\B0` 已清空，请按同一授权规格从头完整执行 B0，不要复用首次失败的读数为结果。
 - 你的当前工作目录（cwd）就是执行工作区（项目根）：`C:\Agent\UR\Searchlight Division`。
 - 规划回执（只读参考）：`外审\20261217_B0评论参数补证\SD-PIPE-20261217-B0\slot_P\receipt_P_neon.md`；授权施工单已固化全部执行要求，冲突时以授权施工单为准。
 

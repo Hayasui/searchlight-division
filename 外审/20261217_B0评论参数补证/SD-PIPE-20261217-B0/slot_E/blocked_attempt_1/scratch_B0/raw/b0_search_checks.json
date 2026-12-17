@@ -1,0 +1,5 @@
+{
+  "status": "未执行",
+  "reason": "连续两次 PermissionError (errno 13)，未取得 HTTP 响应，停止全部网络请求",
+  "records": []
+}
