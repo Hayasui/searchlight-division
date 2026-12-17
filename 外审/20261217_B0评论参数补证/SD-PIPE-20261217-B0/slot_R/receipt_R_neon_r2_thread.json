@@ -1,0 +1,19 @@
+{
+  "thread": "sd_b0_20261217_R",
+  "round": 2,
+  "conversation_id": "3df0e9c0-cabd-4b7e-ae51-259d9cf3c998",
+  "resumed": true,
+  "forked": false,
+  "model": "gemini-4-neon-high",
+  "purpose": "review",
+  "out": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2.md",
+  "tokens": {
+    "input_tokens": 232368,
+    "output_tokens": 39682,
+    "thinking_tokens": 30381,
+    "cache_read_tokens": 1303818,
+    "total_tokens": 272050
+  },
+  "duration_seconds": 398.0265292,
+  "at": "2026-12-17T13:49:07+0800"
+}

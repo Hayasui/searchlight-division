@@ -1,0 +1,88 @@
+{
+  "schema_version": "paisley-sidecar/v1",
+  "task_id": "SD-PIPE-20261217-B0",
+  "revision": 3,
+  "attempt_id": "SD-PIPE-20261217-B0-R-r2",
+  "parent_attempt_id": null,
+  "route_version": "paisley-routes/v1",
+  "policy_version": "1.1.0",
+  "slot": "R",
+  "route_id": "A",
+  "purpose": "review",
+  "model": "gemini-4-neon-high",
+  "reasoning": null,
+  "authorization_ref": "Searchlight Division/外审/20261217_B0评论参数补证/SD-PIPE-20261217-B0/authorization/authorization_SD-PIPE-20261217-B0.md",
+  "authorization_sha256": "095E30D74ED0426D08F8B2A35879757334D3704AA48DF813C5AC9DEBE84E0ACC",
+  "identity": {
+    "self_reported": "gemini-4-neon-high",
+    "cli_event": {
+      "source": "antigravity_thread_sidecar",
+      "platform": "antigravity",
+      "backend": "antigravity",
+      "conversation_id": "3df0e9c0-cabd-4b7e-ae51-259d9cf3c998",
+      "thread": "sd_b0_20261217_R",
+      "round": 2,
+      "resumed": true,
+      "forked": false,
+      "model": null,
+      "requested_model": "gemini-4-neon-high",
+      "model_source": "dsh_launch_request"
+    },
+    "host_verified": null
+  },
+  "reviewed_artifact_sha256": {
+    "Searchlight Division/过程记录/B0_评论接口参数补证_20261217.md": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8"
+  },
+  "authorized_checks": [
+    {
+      "check_id": "SD-PIPE-20261217-B0-CHK-01",
+      "command": "git -c core.quotepath=false status --porcelain=v1 -uall",
+      "expected_exit_code": 0,
+      "expected_result": "?? 过程记录/B0_评论接口参数补证_20261217.md",
+      "evidence_ref": "stdout"
+    },
+    {
+      "check_id": "SD-PIPE-20261217-B0-CHK-02",
+      "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe _tmp\\verify_b0.py --mode report",
+      "expected_exit_code": 0,
+      "expected_result": "B0_REPORT_CHECK: PASS",
+      "evidence_ref": "stdout"
+    },
+    {
+      "check_id": "SD-PIPE-20261217-B0-CHK-03",
+      "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe _tmp\\verify_b0.py --mode secrets-and-evidence",
+      "expected_exit_code": 0,
+      "expected_result": "B0_SECRETS_EVIDENCE_CHECK: PASS",
+      "evidence_ref": "stdout"
+    },
+    {
+      "check_id": "SD-PIPE-20261217-B0-CHK-04",
+      "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -c \"import hashlib,pathlib; p=pathlib.Path(r'过程记录\\B0_评论接口参数补证_20261217.md'); b=p.read_bytes(); print('ARTIFACT_SHA256='+hashlib.sha256(b).hexdigest()); print('ARTIFACT_BYTES='+str(len(b)))\"",
+      "expected_exit_code": 0,
+      "expected_result": "ARTIFACT_SHA256=",
+      "evidence_ref": "stdout"
+    }
+  ],
+  "host_check_result": {
+    "ok": true,
+    "not_applicable": "review"
+  },
+  "valid_delivery": true,
+  "registry_consistent": true,
+  "raw_artifacts": [
+    {
+      "kind": "antigravity_reviewed_artifact",
+      "path": "Searchlight Division/过程记录/B0_评论接口参数补证_20261217.md",
+      "sha256": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8",
+      "exists": null
+    }
+  ],
+  "failure_code": "OK",
+  "execution_status": "succeeded",
+  "created_at": "2026-12-17T05:49:28Z",
+  "receipt_path": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2.md",
+  "backend": "antigravity",
+  "requested_model": "gemini-4-neon-high",
+  "model_source": "dsh_launch_request",
+  "problems": []
+}

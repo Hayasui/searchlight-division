@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SD-PIPE-20261217-B0 review result v2",
+  "type": "object",
+  "required": [
+    "schema_version", "task_id", "verdict", "summary",
+    "findings", "coverage", "reviewed_artifacts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["codex-review-result/v2"]},
+    "task_id": {"type": "string", "minLength": 1, "enum": ["SD-PIPE-20261217-B0"]},
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "pass_with_notes", "changes_required", "inconclusive"]
+    },
+    "summary": {"type": "string", "minLength": 1},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "title", "severity", "blocking", "location", "fix"],
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {"type": "string"},
+          "title": {"type": "string"},
+          "severity": {"type": "string", "enum": ["high", "medium", "low"]},
+          "blocking": {"type": "boolean"},
+          "location": {"type": "string"},
+          "fix": {"type": "string"},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["reviewed"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewed": {"type": "array", "items": {"type": "string"}},
+        "unreviewed": {"type": "array", "items": {"type": "string"}},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "reviewed_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^([^A-Za-z/\"\\\\\n]|[A-Za-z]([^:\"\\\\\n]|$))[^\"\\\\\n]*$"
+          },
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "execution_envelope_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

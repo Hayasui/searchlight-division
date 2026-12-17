@@ -1,0 +1,364 @@
+{
+  "envelope": {
+    "envelope_version": "codex-envelope/v2",
+    "run_id": "20261217T053458Z_54d3fc51_r1",
+    "task_id": "SD-PIPE-20261217-B0",
+    "node_id": "SD-PIPE-20261217-B0-E",
+    "purpose": "execute",
+    "route_id": "A",
+    "pilot": false,
+    "actor_role": "codex_sol",
+    "model": "gpt-6.3-astra",
+    "model_alias": "astra-6.3",
+    "reasoning": "medium",
+    "deep": true,
+    "policy_version": "1.1.0",
+    "probe_override": false,
+    "eligible_for_prod_closure": true,
+    "sandbox_mode": "workspace-write",
+    "approval_policy": "never",
+    "timeout_seconds": 900,
+    "codex": {
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.5555.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+      "source": "config:CODEX_CLI_PATH",
+      "version": "codex-cli 0.178.0-alpha.5"
+    },
+    "argv": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.5555.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+      "-a",
+      "never",
+      "-s",
+      "workspace-write",
+      "exec",
+      "--model",
+      "gpt-6.3-astra",
+      "-c",
+      "model_reasoning_effort=\"medium\"",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "sandbox_workspace_write.network_access=true",
+      "-c",
+      "developer_instructions=\"# Dispatch constraints (non-interactive run)\\n\\nThis run is a non-interactive `codex exec` job ordered by a written brief, not a chat. Nobody is waiting for progress updates: do not write preambles, plans, step lists or status messages. The constraints below sit on top of the base instructions; where they conflict with an interactive habit, these win.\\n\\n1. Deliver, do not plan. Read what the brief names, make the change, run the checks, report. Never end a turn with a plan, and never stop at a diagnosis.\\n2. Ask nothing. The brief is decided. Assume a reasonable default for anything minor and note it in one line of the result. Do not wait for confirmation before editing.\\n3. Change only what the brief names. No speculative features, unused switches, abstraction layers, compatibility shims, renames or refactors nobody asked for. Leave build files, comments, log strings and docs alone unless the brief names them.\\n4. Keep error handling tight, not defensive. No broad catch blocks, no success-shaped fallbacks, no validation of states that cannot occur. Surface a real error instead of swallowing it.\\n5. Run the checks the brief lists, once each. Do not add lint, full test suites, repo-wide searches or extra verification passes.\\n6. Stay inside the sandbox and the write whitelist. Do not edit workspace governance files. Do not restart the desktop app.\\n7. Return only the fields the output schema asks for: artifacts give path, action and a one-line summary; checks give command, exit code and one line of output. No narration, no closing remarks.\\n8. 提交规则（K3）。续轮开始时先核对派发单的 base_commit、当前 HEAD、工作区及暂存区遗留差异，确认改动归属。基准不符或差异归属不明时停止相关操作并交接。仅在派发单明确授权本轮提交、本人为指定提交责任人且本轮要求的全部验收均符合预期时提交。只暂存并提交授权路径内属于本任务的改动，不得夹带其他差异。中间轮保留改动并交接，阻塞轮写明未提交原因。提交后报告提交哈希及 git diff --name-only HEAD^..HEAD、git status --porcelain 的实际输出，空输出也须注明。派发单须按适用轮次列明命令：续轮列基准与遗留差异核对，获授权提交轮列暂存、提交前核对、提交与提交后检查；缺本轮适用命令时停止相关操作并交接。不同阶段列出的同名命令属于各自独立的检查，按第 5 条各执行一次。\\n9. 落盘节奏与预算（K5）。每完成一个独立子任务就将成果写入授权目标文件，再继续下一项。分别遵守派发单列明的单轮预算、批次累计预算和进程超时上限，不得套用其他模式的行为预算。临近任一适用上限时停止开启新子任务，及时交接已落盘成果、已执行验收及实际读数、剩余校验与下一步，不得为赶时限省略必要内容或将未验收项报为通过。\\n10. 装机规则（K1）。将临时交付内容装入已有目标文件时，只向原目标文件写入内容，不得移动临时文件覆盖目标、删除后重建目标或以其他方式替换目标文件本身。装机前记录目标文件的 ACL 与所有者，装机后核对目标与交付内容的 SHA-256 哈希，并确认目标 ACL 与所有者保持原样。任一核对不符时停止后续装机与提交，保留读数并交接。\"",
+      "-c",
+      "project_doc_max_bytes=0",
+      "--output-schema",
+      "C:\\Agent\\UR\\_工作台\\脚本\\codex_schemas\\execute_v1.json",
+      "--json",
+      "--skip-git-repo-check",
+      "--output-last-message",
+      "C:\\Agent\\UR\\Searchlight Division\\_tmp\\SD-PIPE-20261217-B0_routeA\\slot_E\\runs\\SD-PIPE-20261217-B0-E\\20261217T053458Z_54d3fc51_r1\\last_message.json",
+      "-C",
+      "C:\\Agent\\UR\\Searchlight Division",
+      "-"
+    ],
+    "guard": {
+      "file": "C:\\Agent\\UR\\_工作台\\脚本\\codex_prompts\\dispatch_guard_execute.md",
+      "enabled": true,
+      "bytes": 3403,
+      "sha256": "515b9e42f46be0e60a4be8f674179c2682ac94df56a0dc9fda7771e00dcac6d8"
+    },
+    "project_doc_max_bytes": 0,
+    "request": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_E\\request_E.md",
+    "input_sha256": "54d3fc51ef9197f61c31a9848581335dc8e6dc1bf55a4371e9c17ed660ea7dbd",
+    "plan_sha256": "54d3fc51ef9197f61c31a9848581335dc8e6dc1bf55a4371e9c17ed660ea7dbd",
+    "schema_version": "codex-execute-result/v1",
+    "schema_sha256": "4f33f66ee30129e374f58db6a4c74d8b68c5ccbea74129d33ae15cd7d2e0f352",
+    "plan_mode": null,
+    "allow_write": [
+      "C:\\Agent\\UR\\Searchlight Division\\过程记录\\B0_评论接口参数补证_20261217.md",
+      "C:\\Agent\\UR\\Searchlight Division\\_scratch\\B0"
+    ],
+    "workspace": "C:\\Agent\\UR\\Searchlight Division",
+    "reviewed_artifact_sha256": {},
+    "thread_name": "sd_b0_20261217_E2",
+    "thread_round": 1,
+    "ext_thread": "sd_b0_20261217_E2#r1",
+    "resumed_from": null,
+    "forked": false,
+    "resume_mode": "new",
+    "handoff_injected": false,
+    "handoff_bytes": 0,
+    "handoff_sha256": "",
+    "thread_id": "01a2827f-1fcc-71b2-a845-b0029ddbcd93",
+    "run_dir": "C:\\Agent\\UR\\Searchlight Division\\_tmp\\SD-PIPE-20261217-B0_routeA\\slot_E\\runs\\SD-PIPE-20261217-B0-E\\20261217T053458Z_54d3fc51_r1",
+    "started_at": "2026-12-17T05:34:58Z",
+    "ended_at": "2026-12-17T05:40:24Z",
+    "duration_ms": 325700,
+    "exit_code": 0,
+    "timed_out": false,
+    "stdin_bytes": 11686,
+    "usage": {
+      "input_tokens": 720763,
+      "cached_input_tokens": 675074,
+      "output_tokens": 10345,
+      "reasoning_output_tokens": 195,
+      "total_tokens": 731108
+    },
+    "usage_cumulative": {
+      "input_tokens": 720763,
+      "cached_input_tokens": 675074,
+      "output_tokens": 10345,
+      "reasoning_output_tokens": 195,
+      "total_tokens": 731108
+    },
+    "usage_reset": false,
+    "usage_turns": 1,
+    "single_request_peak": null,
+    "rollout_cleanup": "kept",
+    "execution": {
+      "status": "succeeded",
+      "problems": [],
+      "error": null
+    },
+    "fsm_verdict_tag": "EXEC_DONE",
+    "valid_delivery": true,
+    "verified_artifacts": [
+      {
+        "path": "过程记录/B0_评论接口参数补证_20261217.md",
+        "path_key": "c:\\agent\\ur\\searchlight division\\过程记录\\b0_评论接口参数补证_20261217.md",
+        "exists": true,
+        "bytes": 11689,
+        "sha256": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8"
+      },
+      {
+        "path": "_scratch/B0/b0_common.py",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\b0_common.py",
+        "exists": true,
+        "bytes": 5445,
+        "sha256": "cbc6178f479dec5d009b629e3076533c445a11ead26831f3ce2b906032ad6a8c"
+      },
+      {
+        "path": "_scratch/B0/run_b0_probe.py",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\run_b0_probe.py",
+        "exists": true,
+        "bytes": 698,
+        "sha256": "bd6d908d2ce2167c86f9b6cce3c1a21fe8124c99666a477a4d65709e5318902e"
+      },
+      {
+        "path": "_scratch/B0/matrix.py",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\matrix.py",
+        "exists": true,
+        "bytes": 4209,
+        "sha256": "0c74db7cf0292be082c683b8845c8d75e3876d1c4548c02af9b46bb99fe8f861"
+      },
+      {
+        "path": "_scratch/B0/b0_summary.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\b0_summary.json",
+        "exists": true,
+        "bytes": 1380,
+        "sha256": "34cf41ae13df1fcc0782e585753abc7f144d71a9b9f9815ab4cfadf019905c6f"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_shape_probe.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_shape_probe.json",
+        "exists": true,
+        "bytes": 3308,
+        "sha256": "cb56c5e324ccce97a8b4839cef8460f69ac3a535e1c11631e8efa5826d85e9ff"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_reviews_excerpts.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_reviews_excerpts.json",
+        "exists": true,
+        "bytes": 25289,
+        "sha256": "ce1ec0bdd3159b532e33a3cf59f8a19b8ae517789be45bea0103fc426135309a"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_web_baselines.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_web_baselines.json",
+        "exists": true,
+        "bytes": 2253,
+        "sha256": "81ce09b4b7855f543cbe3808832ad6beab25534d22b26c62a3ae9168111ded67"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_search_checks.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_search_checks.json",
+        "exists": true,
+        "bytes": 95364,
+        "sha256": "8636628dc8a34f988de80b976066d9f805d7828f45e82c6485402b88c3a79e5a"
+      },
+      {
+        "path": "_scratch/B0/evidence_manifest.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\evidence_manifest.json",
+        "exists": true,
+        "bytes": 1348,
+        "sha256": "17ff256f1e323f6fc9272e4be650e2f3409cf78bc19aea98561db285fae726f0"
+      }
+    ],
+    "out_of_scope_files": [],
+    "verification": {
+      "verified_artifacts": [
+        {
+          "path": "过程记录/B0_评论接口参数补证_20261217.md",
+          "path_key": "c:\\agent\\ur\\searchlight division\\过程记录\\b0_评论接口参数补证_20261217.md",
+          "exists": true,
+          "bytes": 11689,
+          "sha256": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8"
+        },
+        {
+          "path": "_scratch/B0/b0_common.py",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\b0_common.py",
+          "exists": true,
+          "bytes": 5445,
+          "sha256": "cbc6178f479dec5d009b629e3076533c445a11ead26831f3ce2b906032ad6a8c"
+        },
+        {
+          "path": "_scratch/B0/run_b0_probe.py",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\run_b0_probe.py",
+          "exists": true,
+          "bytes": 698,
+          "sha256": "bd6d908d2ce2167c86f9b6cce3c1a21fe8124c99666a477a4d65709e5318902e"
+        },
+        {
+          "path": "_scratch/B0/matrix.py",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\matrix.py",
+          "exists": true,
+          "bytes": 4209,
+          "sha256": "0c74db7cf0292be082c683b8845c8d75e3876d1c4548c02af9b46bb99fe8f861"
+        },
+        {
+          "path": "_scratch/B0/b0_summary.json",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\b0_summary.json",
+          "exists": true,
+          "bytes": 1380,
+          "sha256": "34cf41ae13df1fcc0782e585753abc7f144d71a9b9f9815ab4cfadf019905c6f"
+        },
+        {
+          "path": "_scratch/B0/raw/b0_shape_probe.json",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_shape_probe.json",
+          "exists": true,
+          "bytes": 3308,
+          "sha256": "cb56c5e324ccce97a8b4839cef8460f69ac3a535e1c11631e8efa5826d85e9ff"
+        },
+        {
+          "path": "_scratch/B0/raw/b0_reviews_excerpts.json",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_reviews_excerpts.json",
+          "exists": true,
+          "bytes": 25289,
+          "sha256": "ce1ec0bdd3159b532e33a3cf59f8a19b8ae517789be45bea0103fc426135309a"
+        },
+        {
+          "path": "_scratch/B0/raw/b0_web_baselines.json",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_web_baselines.json",
+          "exists": true,
+          "bytes": 2253,
+          "sha256": "81ce09b4b7855f543cbe3808832ad6beab25534d22b26c62a3ae9168111ded67"
+        },
+        {
+          "path": "_scratch/B0/raw/b0_search_checks.json",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_search_checks.json",
+          "exists": true,
+          "bytes": 95364,
+          "sha256": "8636628dc8a34f988de80b976066d9f805d7828f45e82c6485402b88c3a79e5a"
+        },
+        {
+          "path": "_scratch/B0/evidence_manifest.json",
+          "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\evidence_manifest.json",
+          "exists": true,
+          "bytes": 1348,
+          "sha256": "17ff256f1e323f6fc9272e4be650e2f3409cf78bc19aea98561db285fae726f0"
+        }
+      ],
+      "out_of_scope_files": [],
+      "missing_artifacts": [],
+      "empty_artifacts": [],
+      "sha_mismatch": [],
+      "size_mismatch": [],
+      "checks_failed": [],
+      "problems": [],
+      "valid_result": true
+    },
+    "review_check": null,
+    "plan_check": null,
+    "revision": "1"
+  },
+  "result": {
+    "schema_version": "codex-execute-result/v1",
+    "outcome": "completed",
+    "summary": "B0 判定「需降级或人工核验」。实测 PT_ALL=1、PT_STEAM=0，六款单调性符合要求，四组匿名与带 Key 读数完全一致。六款当日网页摘要均未提取，偏差门槛未验证。共请求 46 次，全部 HTTP 200，耗时 99.364 秒。授权哈希一致，4 项冻结检查通过，manifest 登记 8 个文件。ARTIFACT_SHA256=5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8，ARTIFACT_BYTES=11689。",
+    "artifacts_written": [
+      {
+        "path": "过程记录/B0_评论接口参数补证_20261217.md",
+        "action": "created",
+        "summary": "八节补证报告，包含参数矩阵、量化判读、搜索核查及证据缺口。"
+      },
+      {
+        "path": "_scratch/B0/b0_common.py",
+        "action": "created",
+        "summary": "独立请求、节流、脱敏及证据清单逻辑。"
+      },
+      {
+        "path": "_scratch/B0/run_b0_probe.py",
+        "action": "created",
+        "summary": "环境记录及前置枚举探测脚本。"
+      },
+      {
+        "path": "_scratch/B0/matrix.py",
+        "action": "created",
+        "summary": "补样、主矩阵、静态页与搜索核查脚本。"
+      },
+      {
+        "path": "_scratch/B0/b0_summary.json",
+        "action": "created",
+        "summary": "运行环境、请求统计、枚举结论及矩阵汇总。"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_shape_probe.json",
+        "action": "created",
+        "summary": "四次前置枚举探测的脱敏证据。"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_reviews_excerpts.json",
+        "action": "created",
+        "summary": "补样、匿名矩阵、鉴权对照及字段微测的白名单数据。"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_web_baselines.json",
+        "action": "created",
+        "summary": "六款商店页响应状态、标题及摘要未匹配记录。"
+      },
+      {
+        "path": "_scratch/B0/raw/b0_search_checks.json",
+        "action": "created",
+        "summary": "fashion 补样及五项搜索核查的逐行数据。"
+      },
+      {
+        "path": "_scratch/B0/evidence_manifest.json",
+        "action": "created",
+        "summary": "八个证据文件的相对路径、字节数与 SHA-256。"
+      }
+    ],
+    "checks_run": [
+      {
+        "command": "git -c core.quotepath=false status --porcelain=v1 -uall",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "output_summary": "SD-PIPE-20261217-B0-CHK-01：stdout 仅有 ?? 过程记录/B0_评论接口参数补证_20261217.md，stderr 有两条全局 Git ignore 文件访问权限警告。"
+      },
+      {
+        "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe _tmp\\verify_b0.py --mode report",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "output_summary": "SD-PIPE-20261217-B0-CHK-02：B0_REPORT_CHECK: PASS (bytes=11689, refs=9)"
+      },
+      {
+        "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe _tmp\\verify_b0.py --mode secrets-and-evidence",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "output_summary": "SD-PIPE-20261217-B0-CHK-03：B0_SECRETS_EVIDENCE_CHECK: PASS (files=8)"
+      },
+      {
+        "command": "C:\\Users\\78572\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -c \"import hashlib,pathlib; p=pathlib.Path(r'过程记录\\B0_评论接口参数补证_20261217.md'); b=p.read_bytes(); print('ARTIFACT_SHA256='+hashlib.sha256(b).hexdigest()); print('ARTIFACT_BYTES='+str(len(b)))\"",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "output_summary": "SD-PIPE-20261217-B0-CHK-04：ARTIFACT_SHA256=5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8，ARTIFACT_BYTES=11689"
+      }
+    ],
+    "blockers": [],
+    "deviations": [
+      "首次采集的静态摘要选择器范围过窄，六款均未提取到当日摘要。采集后已扩大选择器，遵守每款一次的请求限制，未重新联网验证。",
+      "临界补样六款均未命中 80–120，未追加翻页。",
+      "Python 验收采用授权施工单冻结的 Python 3.15.2 绝对路径，未使用正文顶部另列的运行时路径。"
+    ]
+  }
+}

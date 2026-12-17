@@ -1,0 +1,72 @@
+{
+  "receipt_path": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2.md",
+  "receipt_sha256": "a43390b7066bf2127b3482020a35b3708f19a815f2ccd30e36ed8057919d024a",
+  "structured_path": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2_structured.json",
+  "structured_sha256": "7fe0401d34873ce0dbefb64b5bfec6846df6586ed844627e0b51a4ebbf7ce911",
+  "structured_verdict": "pass_with_notes",
+  "structured_reviewed_artifact_sha256": {
+    "Searchlight Division/过程记录/B0_评论接口参数补证_20261217.md": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8"
+  },
+  "structured_reviewed_artifacts": [
+    {
+      "path": "Searchlight Division/过程记录/B0_评论接口参数补证_20261217.md",
+      "sha256": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8"
+    }
+  ],
+  "thread_path": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2_thread.json",
+  "thread_meta": {
+    "thread": "sd_b0_20261217_R",
+    "round": 2,
+    "conversation_id": "3df0e9c0-cabd-4b7e-ae51-259d9cf3c998",
+    "resumed": true,
+    "forked": false,
+    "model": "gemini-4-neon-high",
+    "purpose": "review",
+    "out": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2.md",
+    "tokens": {
+      "input_tokens": 232368,
+      "output_tokens": 39682,
+      "thinking_tokens": 30381,
+      "cache_read_tokens": 1303818,
+      "total_tokens": 272050
+    },
+    "duration_seconds": 398.0265292,
+    "at": "2026-12-17T13:49:07+0800"
+  },
+  "valid_delivery": true,
+  "verification": {
+    "problems": [],
+    "valid": true,
+    "valid_result": true
+  },
+  "sidecar": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\paisley_sidecar.json",
+  "sidecar_sha256": "C22EDB5BC77E7FE852DCD388AD0169D0EB7A97C1056324874D181A1A8259B750",
+  "reviewed_artifact_sha256": {
+    "Searchlight Division/过程记录/B0_评论接口参数补证_20261217.md": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8"
+  },
+  "problems": [],
+  "delivery_point": {
+    "valid_delivery": true,
+    "receipt_path": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2.md",
+    "thread_name": "sd_b0_20261217_R",
+    "round": 2,
+    "conversation_id": "3df0e9c0-cabd-4b7e-ae51-259d9cf3c998",
+    "reviewed_artifact_sha256": {
+      "Searchlight Division/过程记录/B0_评论接口参数补证_20261217.md": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8"
+    },
+    "model": "gemini-4-neon-high",
+    "purpose": "review"
+  },
+  "continuity": {
+    "backend": "antigravity",
+    "purpose": "review",
+    "thread_name": "sd_b0_20261217_R",
+    "thread_round": 2,
+    "conversation_id": "3df0e9c0-cabd-4b7e-ae51-259d9cf3c998",
+    "resumed": true,
+    "forked": false,
+    "last_out": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_R\\receipt_R_neon_r2.md",
+    "model": "gemini-4-neon-high",
+    "execution_status": "succeeded"
+  }
+}

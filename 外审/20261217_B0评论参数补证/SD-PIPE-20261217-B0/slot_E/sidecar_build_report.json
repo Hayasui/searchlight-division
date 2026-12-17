@@ -1,0 +1,122 @@
+{
+  "envelope_path": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_E\\runs\\SD-PIPE-20261217-B0-E\\20261217T053458Z_54d3fc51_r1\\envelope.json",
+  "artifact_rel": "Searchlight Division/过程记录/B0_评论接口参数补证_20261217.md",
+  "artifact_sha256": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8",
+  "valid_delivery": true,
+  "host_check_ok": true,
+  "host_check_matched": [
+    "SD-PIPE-20261217-B0-CHK-01",
+    "SD-PIPE-20261217-B0-CHK-02",
+    "SD-PIPE-20261217-B0-CHK-03",
+    "SD-PIPE-20261217-B0-CHK-04"
+  ],
+  "sidecar": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_E\\paisley_sidecar.json",
+  "sidecar_sha256": "C006099E979A51A11D7F01ACD6B93F3A1E4C23967B3F6748E9855F12AE2822B3",
+  "delivery_point": {
+    "valid_delivery": true,
+    "envelope_path": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_E\\runs\\SD-PIPE-20261217-B0-E\\20261217T053458Z_54d3fc51_r1\\envelope.json",
+    "thread_id": "01a2827f-1fcc-71b2-a845-b0029ddbcd93",
+    "thread_name": "sd_b0_20261217_E2",
+    "round": 1,
+    "schema_version": "codex-execute-result/v1",
+    "fsm_verdict_tag": "EXEC_DONE",
+    "raw_artifacts": [
+      {
+        "kind": "codex_artifact",
+        "path": "过程记录/B0_评论接口参数补证_20261217.md",
+        "path_key": "c:\\agent\\ur\\searchlight division\\过程记录\\b0_评论接口参数补证_20261217.md",
+        "sha256": "5a52ca049f30a648f50c3a448060e46870650069c284fd8a100e3c60d99d4ca8",
+        "exists": true,
+        "bytes": 11689
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/b0_common.py",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\b0_common.py",
+        "sha256": "cbc6178f479dec5d009b629e3076533c445a11ead26831f3ce2b906032ad6a8c",
+        "exists": true,
+        "bytes": 5445
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/run_b0_probe.py",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\run_b0_probe.py",
+        "sha256": "bd6d908d2ce2167c86f9b6cce3c1a21fe8124c99666a477a4d65709e5318902e",
+        "exists": true,
+        "bytes": 698
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/matrix.py",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\matrix.py",
+        "sha256": "0c74db7cf0292be082c683b8845c8d75e3876d1c4548c02af9b46bb99fe8f861",
+        "exists": true,
+        "bytes": 4209
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/b0_summary.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\b0_summary.json",
+        "sha256": "34cf41ae13df1fcc0782e585753abc7f144d71a9b9f9815ab4cfadf019905c6f",
+        "exists": true,
+        "bytes": 1380
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/raw/b0_shape_probe.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_shape_probe.json",
+        "sha256": "cb56c5e324ccce97a8b4839cef8460f69ac3a535e1c11631e8efa5826d85e9ff",
+        "exists": true,
+        "bytes": 3308
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/raw/b0_reviews_excerpts.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_reviews_excerpts.json",
+        "sha256": "ce1ec0bdd3159b532e33a3cf59f8a19b8ae517789be45bea0103fc426135309a",
+        "exists": true,
+        "bytes": 25289
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/raw/b0_web_baselines.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_web_baselines.json",
+        "sha256": "81ce09b4b7855f543cbe3808832ad6beab25534d22b26c62a3ae9168111ded67",
+        "exists": true,
+        "bytes": 2253
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/raw/b0_search_checks.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\raw\\b0_search_checks.json",
+        "sha256": "8636628dc8a34f988de80b976066d9f805d7828f45e82c6485402b88c3a79e5a",
+        "exists": true,
+        "bytes": 95364
+      },
+      {
+        "kind": "codex_artifact",
+        "path": "_scratch/B0/evidence_manifest.json",
+        "path_key": "c:\\agent\\ur\\searchlight division\\_scratch\\b0\\evidence_manifest.json",
+        "sha256": "17ff256f1e323f6fc9272e4be650e2f3409cf78bc19aea98561db285fae726f0",
+        "exists": true,
+        "bytes": 1348
+      }
+    ]
+  },
+  "continuity": {
+    "backend": "codex",
+    "purpose": "execute",
+    "thread_name": "sd_b0_20261217_E2",
+    "thread_round": 1,
+    "conversation_id": "01a2827f-1fcc-71b2-a845-b0029ddbcd93",
+    "resumed_from": null,
+    "forked": false,
+    "resume_mode": "new",
+    "ext_thread": "sd_b0_20261217_E2#r1",
+    "last_out": "C:\\Agent\\UR\\Searchlight Division\\外审\\20261217_B0评论参数补证\\SD-PIPE-20261217-B0\\slot_E\\runs\\SD-PIPE-20261217-B0-E\\20261217T053458Z_54d3fc51_r1\\envelope.json",
+    "model": "gpt-6.3-astra",
+    "reasoning": "medium",
+    "execution_status": "succeeded"
+  },
+  "authorization_sha256": "095E30D74ED0426D08F8B2A35879757334D3704AA48DF813C5AC9DEBE84E0ACC"
+}
